@@ -55,16 +55,16 @@
 
   <div class="card">
     <h2>✦ 通算（全期間の累計）</h2>
-    <p class="note" id="total-note">実買いの全期間累計: <span class="plus">+150円</span>（回収率 115.0%）／ ダミーの全期間累計: <span class="minus">−1260円</span>（回収率 91.6%）／ ルールダミーの全期間累計（実買い分を含む）: <span class="minus">−150円</span>（回収率 95.2%）／ 記録は15日分じゃ。</p>
-    <p class="note" id="month-note">今月（2026年12月）の累計: 実買い ±0円（0.0%）／ ダミー <span class="minus">−560円</span>（91.8%）／ ルールダミー（実買い分を含む） <span class="minus">−200円</span>（84.6%）</p>
+    <p class="note" id="total-note">ルールダミー（実買い分を含む）の全期間累計: <span class="minus">−150円</span>（回収率 95.2%）／ 全ダミーの全期間累計: <span class="minus">−1260円</span>（回収率 91.6%）／ 実買いの全期間累計: <span class="plus">+150円</span>（回収率 115.0%）／ 記録は15日分じゃ。</p>
+    <p class="note" id="month-note">今月（2026年12月）の累計: ルールダミー（実買い分を含む） <span class="minus">−200円</span>（84.6%）／ 全ダミー <span class="minus">−560円</span>（91.8%）／ 実買い ±0円（0.0%）</p>
   </div>
 
   <div class="card">
     <h2>✦ 月別</h2>
     <table class="mtable">
-      <tr><th>月</th><th>日数</th><th>実買い</th><th>ダミー</th><th>ルールダミー（実買い分を含む）</th><th>候補</th></tr>
-      <tr><td>2026年12月</td><td>7日</td><td>±0円（0.0%）</td><td><span class="minus">−560円</span>（91.8%）</td><td><span class="minus">−200円</span>（84.6%）</td><td>68</td></tr>
-      <tr><td>2026年11月</td><td>8日</td><td><span class="plus">+150円</span>（115.0%）</td><td><span class="minus">−700円</span>（91.5%）</td><td><span class="plus">+50円</span>（102.8%）</td><td>124</td></tr>
+      <tr><th>月</th><th>日数</th><th>ルールダミー（実買い分を含む）</th><th>全ダミー</th><th>実買い</th><th>候補</th></tr>
+      <tr><td>2026年12月</td><td>7日</td><td><span class="minus">−200円</span>（84.6%）</td><td><span class="minus">−560円</span>（91.8%）</td><td>±0円（0.0%）</td><td>68</td></tr>
+      <tr><td>2026年11月</td><td>8日</td><td><span class="plus">+50円</span>（102.8%）</td><td><span class="minus">−700円</span>（91.5%）</td><td><span class="plus">+150円</span>（115.0%）</td><td>124</td></tr>
     </table>
   </div>
 
@@ -141,10 +141,12 @@
     var html = "";
     if (!part.length) html = '<p class="note">あてはまる日がないのじゃ。</p>';
     part.forEach(function (d) {
-      var dum = (d.dummy == null) ? 'ダミー 未集計' : 'ダミー <span class="' + cls(d.dummy) + '">' + yen(d.dummy) + '</span>（回収率 ' + d.dummyRoi + '%）';
+      var dum = (d.dummy == null) ? '全ダミー 未集計' : '全ダミー <span class="' + cls(d.dummy) + '">' + yen(d.dummy) + '</span>（回収率 ' + d.dummyRoi + '%）';
+      var rd = (d.ruleDummy == null) ? 'ルールダミー なし' : 'ルールダミー <span class="' + cls(d.ruleDummy) + '">' + yen(d.ruleDummy) + '</span>（回収率 ' + d.ruleDummyRoi + '%）';
       html += '<a class="day" href="' + d.href + '">' + (d.thumb ? '<img class="thumb" src="' + d.thumb + '" alt="">' : '') + '<span class="d">' + d.date + '</span>' +
-        '<span class="meta">実買い <span class="' + cls(d.real) + '">' + yen(d.real) + '</span>（回収率 ' + d.realRoi + '%）' +
+        '<span class="meta">' + rd +
         ' ／ ' + dum +
+        ' ／ 実買い <span class="' + cls(d.real) + '">' + yen(d.real) + '</span>（回収率 ' + d.realRoi + '%）' +
         ' ／ 候補 ' + d.races + 'レース</span></a>';
     });
     document.getElementById("list").innerHTML = html;
