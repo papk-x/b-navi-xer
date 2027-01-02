@@ -60,20 +60,20 @@
     <h2>✦ 通算</h2>
     <table class="mtable" id="totals-table">
       <tr><th></th><th>全期間の累計</th><th>今月（2027年1月）の累計</th></tr>
-      <tr><td>ルールダミー</td><td><span class="minus">−330円</span>（回収率 95.0%・的中 60/66 90.9%）</td><td>未集計</td></tr>
-      <tr><td>全ダミー</td><td><span class="minus">−3440円</span>（回収率 91.7%・的中 367/416 88.2%）</td><td>未集計</td></tr>
+      <tr><td>ルールダミー</td><td><span class="minus">−280円</span>（回収率 96.1%・的中 65/71 91.5%）</td><td><span class="plus">+50円</span>（116.7%・的中 3/3 100.0%）</td></tr>
+      <tr><td>全ダミー</td><td><span class="minus">−3540円</span>（回収率 92.2%・的中 403/455 88.6%）</td><td><span class="plus">+70円</span>（102.9%・的中 23/24 95.8%）</td></tr>
       <tr><td>実買い</td><td><span class="plus">+150円</span>（回収率 115.0%・的中 10/10 100.0%）</td><td>±0円（0.0%・的中 0/0 —）</td></tr>
     </table>
     <p class="note" id="rd-footnote">※ルールダミーの累計は実買い分を含むのじゃ。</p>
-    <p class="note" id="total-note">記録は38日分じゃ。</p>
+    <p class="note" id="total-note">記録は39日分じゃ。</p>
   </div>
 
   <div class="card">
     <h2>✦ 月別</h2>
     <table class="mtable">
       <tr><th>月</th><th>日数</th><th>ルールダミー</th><th>全ダミー</th><th>実買い</th><th>候補</th></tr>
-      <tr><td>2027年1月</td><td>1日</td><td>未集計</td><td>未集計</td><td>±0円（0.0%・的中 0/0 —）</td><td>0</td></tr>
-      <tr><td>2026年12月</td><td>29日</td><td><span class="minus">−380円</span>（92.1%・的中 43/48 89.6%）</td><td><span class="minus">−2740円</span>（91.8%・的中 296/334 88.6%）</td><td>±0円（0.0%・的中 0/0 —）</td><td>334</td></tr>
+      <tr><td>2027年1月</td><td>2日</td><td><span class="plus">+50円</span>（116.7%・的中 3/3 100.0%）</td><td><span class="plus">+70円</span>（102.9%・的中 23/24 95.8%）</td><td>±0円（0.0%・的中 0/0 —）</td><td>24</td></tr>
+      <tr><td>2026年12月</td><td>29日</td><td><span class="minus">−380円</span>（92.4%・的中 45/50 90.0%）</td><td><span class="minus">−2910円</span>（91.7%・的中 309/349 88.5%）</td><td>±0円（0.0%・的中 0/0 —）</td><td>349</td></tr>
       <tr><td>2026年11月</td><td>8日</td><td><span class="plus">+50円</span>（102.8%・的中 17/18 94.4%）</td><td><span class="minus">−700円</span>（91.5%・的中 71/82 86.6%）</td><td><span class="plus">+150円</span>（115.0%・的中 10/10 100.0%）</td><td>124</td></tr>
     </table>
   </div>
@@ -110,8 +110,9 @@
 </div>
 <script>
   var DAYS = [
-    {"date": "2027-01-01", "href": "2027-01-01.html", "real": 0, "realRoi": 0.0, "dummy": 0, "dummyRoi": 0.0, "ruleDummy": null, "ruleDummyRoi": null, "races": 0, "thumb": null},
-    {"date": "2026-12-31", "href": "2026-12-31.html", "real": 0, "realRoi": 0.0, "dummy": 0, "dummyRoi": 0.0, "ruleDummy": null, "ruleDummyRoi": null, "races": 0, "thumb": null},
+    {"date": "2027-01-02", "href": "2027-01-02.html", "real": 0, "realRoi": 0.0, "dummy": 110, "dummyRoi": 111.0, "ruleDummy": 50, "ruleDummyRoi": 150.0, "races": 10, "thumb": "card-2027-01-02.png"},
+    {"date": "2027-01-01", "href": "2027-01-01.html", "real": 0, "realRoi": 0.0, "dummy": -40, "dummyRoi": 97.1, "ruleDummy": 0, "ruleDummyRoi": 100.0, "races": 14, "thumb": "card-2027-01-01.png"},
+    {"date": "2026-12-31", "href": "2026-12-31.html", "real": 0, "realRoi": 0.0, "dummy": -170, "dummyRoi": 88.7, "ruleDummy": 0, "ruleDummyRoi": 100.0, "races": 15, "thumb": "card-2026-12-31.png"},
     {"date": "2026-12-30", "href": "2026-12-30.html", "real": 0, "realRoi": 0.0, "dummy": -80, "dummyRoi": 92.7, "ruleDummy": 0, "ruleDummyRoi": 100.0, "races": 11, "thumb": "card-2026-12-30.png"},
     {"date": "2026-12-29", "href": "2026-12-29.html", "real": 0, "realRoi": 0.0, "dummy": -190, "dummyRoi": 89.4, "ruleDummy": 0, "ruleDummyRoi": 100.0, "races": 18, "thumb": "card-2026-12-29.png"},
     {"date": "2026-12-28", "href": "2026-12-28.html", "real": 0, "realRoi": 0.0, "dummy": 100, "dummyRoi": 105.9, "ruleDummy": 30, "ruleDummyRoi": 130.0, "races": 17, "thumb": "card-2026-12-28.png"},
